@@ -4,7 +4,7 @@
 
 Built for the **"Long Tail" Consumer track: Superteam × CoinGecko (Solana)**. The interface is in Portuguese first (Mozambique/Brazil/Portugal), with English available.
 
-Live demo: _(Vercel URL added after deploy)_
+**Live demo:** https://carteira-em-meticais.vercel.app · API: https://carteira-em-meticais.vercel.app/api/portfolio?address=vines1vzrYbzLMRdu58ou5XTby4qAqVRLmqo36NKPTg&currency=MZN
 
 ---
 
