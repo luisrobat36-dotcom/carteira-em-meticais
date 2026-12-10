@@ -1,4 +1,4 @@
-import { PublicKey } from "@solana/web3.js";
+import bs58 from "bs58";
 import { getJson } from "./http";
 
 export const TOKEN_PROGRAM = "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA";
@@ -9,9 +9,11 @@ export function rpcUrl(): string {
 }
 
 export function isValidAddress(a: string): boolean {
+  // base58 that decodes to 32 bytes (same rule as web3.js PublicKey), without
+  // importing web3.js on the server (its rpc-websockets/uuid ESM require crashes on Vercel).
+  if (!/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(a)) return false;
   try {
-    new PublicKey(a);
-    return /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(a);
+    return bs58.decode(a).length === 32;
   } catch {
     return false;
   }
